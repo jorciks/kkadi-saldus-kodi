@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+
+#imports
+from getpass import getpass
+
+#DB
+# roles - admin,moderator,user
+DB_ACCOUNTS = {
+    1: {
+        "name": "bob",
+        "password": "bob",
+        "role": "admin"
+    },
+    2: {
+        "name": "alise",
+        "password": "alise",
+        "role": "user"
+    },
+    3: {
+        "name": "janka",
+        "password": "janka",
+        "role": "moderator"
+    }
+}
+
+
+#Function
+def auth(login, password):
+    """
+    Auth user
+
+    login - User login
+    password - User password
+
+    Return: Boolean
+    """
+    for id in DB_ACCOUNTS:
+        if login == DB_ACCOUNTS[id]["name"] and password == DB_ACCOUNTS[id]["password"]:
+            return True
+
+def greeting(isLogged, login):
+    if isLogged == True:
+        print(f"Hello, {login}")
+    else:
+        print("Nepareizs lietotajs vai parole, ludzu meginiet velreiz")
+
+def main():
+    #mainigie
+    attempts = 3
+    isLogged = False
+
+    while attempts > 0 and isLogged == False:
+        attempts -= 1 
+
+        login = input("Lietotajvards: ")
+        password = getpass("Parole: ")
+
+        isLogged = auth(login, password)
+
+    greeting(isLogged, login)
+
+print(__name__)
+if __name__ =="__main__":
+    main()
